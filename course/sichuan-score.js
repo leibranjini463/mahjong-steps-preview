@@ -70,15 +70,31 @@
     return true;
   }
 
-  // base 由调用方按较高主体番种选定，模块不推断手牌；每个根与每个额外因素乘 2，封顶 8。
+  // base（单一番种）或 bases（多个番种叠加，如清七对 = 七对 4 + 清一色 4）由调用方选定，模块不推断手牌；每个根与每个额外因素乘 2，封顶 8。
   function score(input) {
     if (!isPlainObject(input) ||
-        !hasOnlyKeys(input, ['base', 'roots', 'extras', 'mode', 'activeOpponents'])) {
+        !hasOnlyKeys(input, ['base', 'bases', 'roots', 'extras', 'mode', 'activeOpponents'])) {
       return null;
     }
-    if (typeof input.base !== 'string' ||
-        !Object.prototype.hasOwnProperty.call(BASE_POINTS, input.base)) {
-      return null;
+    var basePoints;
+    if (input.bases !== undefined) {
+      if (!Array.isArray(input.bases) || !input.bases.length) return null;
+      basePoints = 0;
+      var seenBase = [], bi, b;
+      for (bi = 0; bi < input.bases.length; bi++) {
+        b = input.bases[bi];
+        if (typeof b !== 'string' ||
+            !Object.prototype.hasOwnProperty.call(BASE_POINTS, b)) return null;
+        if (seenBase.indexOf(b) >= 0) return null;
+        seenBase.push(b);
+        basePoints += BASE_POINTS[b];
+      }
+    } else {
+      if (typeof input.base !== 'string' ||
+          !Object.prototype.hasOwnProperty.call(BASE_POINTS, input.base)) {
+        return null;
+      }
+      basePoints = BASE_POINTS[input.base];
     }
     if (!isIntegerInRange(input.roots, 0, 4)) {
       return null;
@@ -92,7 +108,6 @@
     if (!isIntegerInRange(input.activeOpponents, 1, 3)) {
       return null;
     }
-    var basePoints = BASE_POINTS[input.base];
     var factors = input.roots + input.extras.length;
     var rawPoints = basePoints * Math.pow(2, factors);
     var points = Math.min(MAX_POINTS, rawPoints);

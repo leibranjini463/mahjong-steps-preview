@@ -215,7 +215,9 @@ const Advisor = require('../playground/advisor.js');
   const deadTrap = Engine.start('hk', 21, {});
   // Screenshot hand + m2: discarding m2 gives 0-shanten dead tenpai (1 faan discard / 2 faan self-draw);
   // discarding m1 gives legal 3-faan tenpai on m3 (All Sequences + Concealed + Self-Draw = 3 faan)!
-  deadTrap.hands[0] = ['m1', 'm1', 'm2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 's2', 's3', 's4', 'z2', 'z2'];
+  // NOTE: the pair MUST be suited (s5s5) — HK 平胡 requires a non-honor pair, so a wind/dragon
+  // pair (e.g. z2z2) would only score 2 faan and the route would not be legal.
+  deadTrap.hands[0] = ['m1', 'm1', 'm2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 's2', 's3', 's4', 's5', 's5'];
   deadTrap.melds[0] = [];
   deadTrap.phase = 'turn';
   deadTrap.turn = 0;

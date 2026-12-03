@@ -56,7 +56,7 @@
     if(standardWin){
       for(const layout of decompose(hand,melds)){
         const details=[];const add=(id,fan)=>details.push({id,fan});
-        if(layout.groups.every(x=>x.type==='chow'))add('allSequences',1);
+        if(layout.groups.every(x=>x.type==='chow')&&layout.pair[0]!=='z')add('allSequences',1);
         if(layout.groups.every(x=>x.type==='pung'||x.type==='kong'))add('allTriplets',3);
         if(suits.size===0&&hasHonor)add('allHonors',10);
         else if(suits.size===1&&!hasHonor)add('fullFlush',7);
@@ -95,14 +95,18 @@
   function scScore(hand,melds,missingSuit,source,activeOpponents,wallEmpty){
     if(!SC.isWinning(hand,melds,missingSuit))return null;
     const all=hand.concat(meldTiles(melds)),suits=new Set(all.map(x=>x[0]));
-    let base='ordinary';
-    if(sevenPairs(hand,melds))base='sevenPairs';
-    else if(suits.size===1)base='fullFlush';
-    else if(decompose(hand,melds).some(x=>x.groups.every(m=>m.type==='pung'||m.type==='kong')))base='allTriplets';
+    // 四川番种可叠加：七对/清一色/大对子各算各的分，再封顶 8 分（旧代码用 if/else 只取一种，少算 2–4 分）。
+    const bases=[];
+    const isSevenPairs=sevenPairs(hand,melds);
+    if(isSevenPairs)bases.push('sevenPairs');
+    if(suits.size===1)bases.push('fullFlush');
+    if(!isSevenPairs&&decompose(hand,melds).some(x=>x.groups.every(m=>m.type==='pung'||m.type==='kong')))bases.push('allTriplets');
+    if(!bases.length)bases.push('ordinary');
+    const base=bases[0];
     const roots=SCScore.countRoots(hand,melds);
     const extras=wallEmpty?['lastTile']:[];
-    const settlement=SCScore.score({base,roots,extras,mode:source,activeOpponents});
-    return settlement?{legal:true,base,roots,extras,settlement,limited:true}:null;
+    const settlement=SCScore.score({bases,roots,extras,mode:source,activeOpponents});
+    return settlement?{legal:true,base,bases,roots,extras,settlement,limited:true}:null;
   }
   function norm(tile){return tile[0]==='f'?'F':tile;}
   function validExposure(m){

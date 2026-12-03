@@ -301,9 +301,9 @@
     } else if (mode === 'sc') {
       ids.push('sc_ordinary');
       if ((j.roots || 0) >= 1) ids.push('sc_roots');
-      if (j.base === 'allTriplets') ids.push('all_triplets');
-      if (j.base === 'sevenPairs') ids.push('seven_pairs');
-      if (j.base === 'fullFlush') ids.push('full_flush');
+      if (j.base === 'allTriplets' || (j.bases && j.bases.indexOf('allTriplets') >= 0)) ids.push('all_triplets');
+      if (j.base === 'sevenPairs' || (j.bases && j.bases.indexOf('sevenPairs') >= 0)) ids.push('seven_pairs');
+      if (j.base === 'fullFlush' || (j.bases && j.bases.indexOf('fullFlush') >= 0)) ids.push('full_flush');
     } else if (mode === 'mcr') {
       ids.push('mcr_8pt');
       const nos = new Set((j.breakdown || []).map(x => x.no));

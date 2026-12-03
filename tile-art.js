@@ -62,7 +62,7 @@
     for (let i = 0; i < 6; i++) {
       petals += `<ellipse cx="0" cy="-11" rx="5" ry="10" transform="rotate(${i * 60 + ang})" fill="${col}" opacity=".88" stroke="#fff8e5" stroke-width=".7"/>`;
     }
-    return `<path d="M38 77Q40 61 43 54M39 70Q28 65 25 57M41 65Q51 60 54 54" fill="none" stroke="${G}" stroke-width="2" stroke-linecap="round"/><path d="M25 57q8 0 10 8q-8 0-10-8M53 55q-8 1-10 8q8-1 10-8" fill="${G}"/><g transform="translate(42 43)">${petals}<circle r="4.2" fill="${Y}"/><circle r="1.5" fill="#fff3d2"/></g><text x="40" y="90" text-anchor="middle" font-size="7" letter-spacing="1.2" font-family="sans-serif" fill="${K}">${n <= 4 ? 'FLOWER' : 'SEASON'}</text>`;
+    return `<path d="M38 77Q40 61 43 54M39 70Q28 65 25 57M41 65Q51 60 54 54" fill="none" stroke="${G}" stroke-width="2" stroke-linecap="round"/><path d="M25 57q8 0 10 8q-8 0-10-8M53 55q-8 1-10 8q8-1 10-8" fill="${G}"/><g transform="translate(42 43)">${petals}<circle r="4.2" fill="${Y}"/><circle r="1.5" fill="#fff3d2"/></g><text x="40" y="90" text-anchor="middle" font-size="7" letter-spacing="1.2" font-family="sans-serif" fill="${K}">${n <= 4 ? 'SEASON' : 'FLOWER'}</text>`;
   }
 
   function joker() {
